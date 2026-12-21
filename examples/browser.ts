@@ -1,4 +1,4 @@
-import { AlefIdClient } from '@alef/id-js'
+import { AlefIdClient } from '@alefdotaf/id-js'
 
 const alefId = new AlefIdClient({
   issuer: 'https://id.api.alef.af',

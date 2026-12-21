@@ -1,6 +1,6 @@
-# ALEF ID JavaScript SDK — `@alef/id-js` (0.1.0)
+# ALEF ID JavaScript SDK — `@alefdotaf/id-js` (0.1.0)
 
-**Package:** `@alef/id-js` · **Version:** `0.1.0` · **Runtime:** Browser and Node.js 20.19+ · **License:** MIT
+**Package:** `@alefdotaf/id-js` · **Version:** `0.1.0` · **Runtime:** Browser and Node.js 20.19+ · **License:** MIT
 
 > **Status:** Local source and unit-test deliverable. Live ALEF ID interoperability, OIDC certification, and public package-registry publication are not claimed; see the verification and live-integration sections below.
 
@@ -8,7 +8,7 @@
 
 | Field | Value |
 | --- | --- |
-| Package | `@alef/id-js` |
+| Package | `@alefdotaf/id-js` |
 | Version | `0.1.0` |
 | Runtime | Browser and Node.js 20.19+ |
 | Product | ALEF ID OAuth 2.0 / OpenID Connect |
@@ -33,7 +33,7 @@
 ## Install
 
 ```sh
-npm install @alef/id-js
+npm install @alefdotaf/id-js
 ```
 
 The package includes JavaScript, source maps, and complete TypeScript declarations. CommonJS is not supported in this release.
@@ -43,7 +43,7 @@ The package includes JavaScript, source maps, and complete TypeScript declaratio
 Register the exact callback with ALEF ID before starting a login. Public clients use PKCE and never have a client secret.
 
 ```ts
-import { AlefIdClient } from '@alef/id-js'
+import { AlefIdClient } from '@alefdotaf/id-js'
 
 const alefId = new AlefIdClient({
   issuer: 'https://id.api.alef.af',
@@ -95,7 +95,7 @@ Use `createAuthorizationUrl()` and pass an absolute callback URL to `handleCallb
 A confidential client secret must come from the server's secret manager or environment and must never be shipped to a browser or committed to source control:
 
 ```ts
-import { AlefIdClient } from '@alef/id-js'
+import { AlefIdClient } from '@alefdotaf/id-js'
 
 const clientSecret = process.env.ALEF_CLIENT_SECRET
 if (clientSecret === undefined) throw new Error('ALEF_CLIENT_SECRET is not configured')
@@ -156,7 +156,7 @@ Every outbound API accepts an `AbortSignal` where applicable. Discovery metadata
 All expected SDK failures use `AlefIdError` with a stable `code`, optional HTTP `status`, and optional sanitized OAuth `providerError`. Server response descriptions, callback codes, tokens, and secrets are not copied into SDK error messages. The `cause` is available for controlled server diagnostics, but applications must not log untrusted callback or token data.
 
 ```ts
-import { AlefIdError } from '@alef/id-js'
+import { AlefIdError } from '@alefdotaf/id-js'
 
 try {
   await alefId.refresh()
@@ -175,10 +175,10 @@ The root export includes `AlefIdConfig`, public/confidential config variants, `A
 
 ```sh
 npm run build:id-js
-npm run typecheck --workspace @alef/id-js
+npm run typecheck --workspace @alefdotaf/id-js
 npm run test:id-js
 npm run test:id-js:coverage
-npm pack --workspace @alef/id-js
+npm pack --workspace @alefdotaf/id-js
 ```
 
 `fixtures/js-consumer` and `fixtures/ts-consumer` are clean-install consumer fixtures. Copy either fixture to a directory outside the repository, install the generated tarball with `npm install /absolute/path/to/alef-id-js-0.1.0.tgz`, then run `node index.mjs` for JavaScript or `npm install && npm run build && node dist/index.js` for TypeScript.

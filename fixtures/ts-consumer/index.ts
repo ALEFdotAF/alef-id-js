@@ -5,7 +5,7 @@ import {
   type AlefProfile,
   type AlefScope,
   type TokenSet,
-} from '@alef/id-js'
+} from '@alefdotaf/id-js'
 
 const scopes = ['openid', 'profile'] as const satisfies readonly AlefScope[]
 const config = {

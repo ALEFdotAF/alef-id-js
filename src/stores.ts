@@ -51,7 +51,7 @@ function isTransaction(value: unknown, state: string): value is AuthorizationTra
 export class SessionStorageAuthorizationStateStore implements AuthorizationStateStore {
   private readonly prefix: string
 
-  constructor(private readonly storage: SessionStorageLike, prefix = '@alef/id-js:transaction:') {
+  constructor(private readonly storage: SessionStorageLike, prefix = '@alefdotaf/id-js:transaction:') {
     this.prefix = prefix
   }
 

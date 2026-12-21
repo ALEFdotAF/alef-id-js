@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `@alef/id-js` are documented here. This project follows Semantic Versioning.
+All notable changes to `@alefdotaf/id-js` are documented here. This project follows Semantic Versioning.
 
 ## 0.1.0 - 2026-11-29
 

@@ -1,4 +1,4 @@
-import { AlefIdClient } from '@alef/id-js'
+import { AlefIdClient } from '@alefdotaf/id-js'
 
 const clientSecret = process.env['ALEF_CLIENT_SECRET']
 const issuer = process.env['ALEF_ID_ISSUER']

@@ -1,4 +1,4 @@
-import { AlefIdClient } from '@alef/id-js'
+import { AlefIdClient } from '@alefdotaf/id-js'
 
 const metadata = {
   issuer: 'https://identity.alef.test',
