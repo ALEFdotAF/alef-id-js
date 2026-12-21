@@ -6,6 +6,7 @@ import {
   type RemoteJWKSet,
 } from 'jose'
 import { AlefIdError } from './errors.js'
+import { fetchWithManualRedirect } from './http.js'
 import type { AlefIdTokenClaims, DiscoveryMetadata } from './types.js'
 
 export interface IdTokenValidationSettings {
@@ -22,7 +23,7 @@ export function remoteKeySet(
   timeoutMs: number,
 ): RemoteJWKSet {
   return createRemoteJWKSet(new URL(metadata.jwks_uri), {
-    [customFetch]: (url, init) => fetchImplementation(url, { ...init, redirect: 'error' }),
+    [customFetch]: (url, init) => fetchWithManualRedirect(fetchImplementation, url, init),
     timeoutDuration: timeoutMs,
     cooldownDuration: 30_000,
     cacheMaxAge: 300_000,

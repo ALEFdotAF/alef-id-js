@@ -151,6 +151,8 @@ The default is `openid profile email`.
 
 Every outbound API accepts an `AbortSignal` where applicable. Discovery metadata and remote JWKS are cached; `jose` handles key selection and cache cooldown. Unknown keys fail validation.
 
+All outbound requests (discovery, token, UserInfo, JWKS, and revocation) use `redirect: 'manual'`, omit `cache`, and reject 3xx or opaque-redirect responses. Redirects are never followed, and the SDK works on Cloudflare Workers without an application-level fetch wrapper.
+
 ## Errors
 
 All expected SDK failures use `AlefIdError` with a stable `code`, optional HTTP `status`, and optional sanitized OAuth `providerError`. Server response descriptions, callback codes, tokens, and secrets are not copied into SDK error messages. The `cause` is available for controlled server diagnostics, but applications must not log untrusted callback or token data.
