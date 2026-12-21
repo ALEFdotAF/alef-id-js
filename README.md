@@ -13,7 +13,7 @@
 | Runtime | Browser and Node.js 20.19+ |
 | Product | ALEF ID OAuth 2.0 / OpenID Connect |
 | Repository | `https://github.com/ALEFdotAF/alef-id-js` |
-| Brand and login elements | [`BRAND.md`](BRAND.md) |
+| Brand and login elements | [`BRAND.md`](https://github.com/ALEFdotAF/alef-id-js/blob/main/BRAND.md) |
 | License | MIT |
 
 ## Contents
