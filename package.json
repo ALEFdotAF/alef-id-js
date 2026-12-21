@@ -1,0 +1,61 @@
+{
+  "name": "@alef/id-js",
+  "version": "0.1.0",
+  "description": "ALEF ID OAuth 2.0 and OpenID Connect client for browsers and Node.js",
+  "keywords": [
+    "alef",
+    "oauth2",
+    "oidc",
+    "pkce",
+    "typescript"
+  ],
+  "author": "ALEF",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "jose": "^6.2.18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@vitest/coverage-v8": "4.1.12",
+    "typescript": "~5.9.3",
+    "vitest": "4.1.12"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ALEFdotAF/alef-id-js.git"
+  },
+  "homepage": "https://docs.alef.af",
+  "bugs": {
+    "url": "https://github.com/ALEFdotAF/alef-id-js/issues"
+  }
+}
