@@ -8,6 +8,7 @@ All notable changes to `@alefdotaf/id-js` are documented here. This project foll
 
 - Reject ID tokens whose `sub` claim is missing, empty, or not a string.
 - Resolve `@alefdotaf/id-js` during `npm run typecheck` so the example sources typecheck in this repository.
+- HTTP requests (discovery, token, UserInfo, JWKS, and revocation) now use `redirect: 'manual'`, omit `cache`, and reject 3xx or opaque redirect responses. This works on Cloudflare Workers without an application-level fetch wrapper while still refusing to follow redirects.
 
 ## 0.1.0 - 2026-11-29
 
