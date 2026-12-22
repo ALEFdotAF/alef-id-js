@@ -16,6 +16,20 @@ function providerError(value: unknown): string | undefined {
   return typeof error === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(error) ? error : undefined
 }
 
+export async function fetchWithManualRedirect(
+  fetchImplementation: typeof globalThis.fetch,
+  input: string | URL | Request,
+  init?: RequestInit,
+): Promise<Response> {
+  const safeInit: RequestInit = { ...init, redirect: 'manual' }
+  delete safeInit.cache
+  const response = await fetchImplementation(input, safeInit)
+  if (response.type === 'opaqueredirect' || (response.status >= 300 && response.status <= 399)) {
+    throw new Error('ALEF ID refused a redirected response.')
+  }
+  return response
+}
+
 export async function requestJson(request: JsonRequest, options: RequestOptions = {}): Promise<unknown> {
   if (options.signal?.aborted === true) {
     throw new AlefIdError(request.failureCode, request.failureMessage, { cause: options.signal.reason })
@@ -25,10 +39,9 @@ export async function requestJson(request: JsonRequest, options: RequestOptions 
   options.signal?.addEventListener('abort', abort, { once: true })
   const timeout = setTimeout(() => { controller.abort(new Error('Request timeout')) }, request.timeoutMs)
   try {
-    const response = await request.fetch(request.url, {
+    const response = await fetchWithManualRedirect(request.fetch, request.url, {
       ...request.init,
       headers: { Accept: 'application/json', ...request.init?.headers },
-      redirect: 'error',
       signal: controller.signal,
     })
     const value: unknown = await response.json().catch(() => undefined)
