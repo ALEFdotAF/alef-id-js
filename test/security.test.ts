@@ -30,6 +30,8 @@ describe('JWT and JWKS validation', () => {
     ['audience', { aud: 'another-client' }, {}],
     ['nonce', { nonce: 'attacker-selected-nonce' }, {}],
     ['missing kid', {}, { kid: undefined }],
+    ['empty subject', { sub: '' }, {}],
+    ['non-string subject', { sub: 123 }, {}],
   ])('rejects an invalid %s', async (_name, claims, header) => {
     const harness = await createHarness()
     await expect(expectLoginError(harness, claims, header))
@@ -58,6 +60,19 @@ describe('JWT and JWKS validation', () => {
     const harness = await createHarness()
     await expect(expectLoginError(harness, { iat: Math.floor(Date.now() / 1000) + 300 }))
       .rejects.toMatchObject({ code: 'id_token_validation_failed' })
+  })
+
+  it('rejects a missing subject', async () => {
+    const harness = await createHarness()
+    const { state, nonce } = await beginLogin(harness)
+    const token = await signIdToken(harness.keys, nonce)
+    const [, payload] = token.split('.')
+    const claims = JSON.parse(Buffer.from(payload!, 'base64url').toString('utf8')) as Record<string, unknown>
+    delete claims['sub']
+    const { SignJWT } = await import('jose')
+    const withoutSub = await new SignJWT(claims).setProtectedHeader({ alg: 'RS256', kid: 'key-1' }).sign(harness.keys.privateKey)
+    harness.setTokenHandler(async () => jsonResponse({ access_token: 'access', token_type: 'Bearer', expires_in: 900, id_token: withoutSub }))
+    await expect(harness.client.handleCallback(`${redirectUri}?code=code&state=${state}`)).rejects.toMatchObject({ code: 'id_token_validation_failed' })
   })
 
   it('rejects a missing iat', async () => {

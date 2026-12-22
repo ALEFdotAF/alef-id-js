@@ -47,7 +47,7 @@ export async function validateIdToken(
       algorithms: ['RS256'],
       clockTolerance: settings.clockToleranceSeconds,
       maxTokenAge: settings.maxAgeSeconds,
-      requiredClaims: ['exp', 'iat', 'nonce'],
+      requiredClaims: ['exp', 'iat', 'nonce', 'sub'],
     })
     const now = Math.floor(Date.now() / 1000)
     const authorizedParty = payload['azp']
@@ -55,6 +55,8 @@ export async function validateIdToken(
       || (Array.isArray(payload.aud) && payload.aud.length > 1 && authorizedParty !== settings.audience)
     if (payload['nonce'] !== settings.nonce
       || invalidAuthorizedParty
+      || typeof payload.sub !== 'string'
+      || payload.sub === ''
       || typeof payload.iat !== 'number'
       || typeof payload.exp !== 'number'
       || payload.iat > now + settings.clockToleranceSeconds
