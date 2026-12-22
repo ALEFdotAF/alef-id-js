@@ -1,6 +1,6 @@
 {
   "name": "@alefdotaf/id-js",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ALEF ID OAuth 2.0 and OpenID Connect client for browsers and Node.js",
   "keywords": [
     "alef",
