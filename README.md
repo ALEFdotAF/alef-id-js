@@ -63,7 +63,7 @@ window.history.replaceState(null, '', '/oauth/callback')
 if (result.returnTo === '/dashboard') window.location.assign('/dashboard')
 ```
 
-`handleCallback()` consumes the transaction before exchanging the code, making callback replay fail closed. It validates exact redirect matching, state, S256 PKCE, and the ID token's RS256 signature, `kid`, issuer, audience, authorized party, expiry, `iat`, and nonce. Returned scopes may not exceed the requested or previously granted set. Authorization codes and tokens must never be logged.
+`handleCallback()` consumes the transaction before exchanging the code, making callback replay fail closed. It validates exact redirect matching, state, S256 PKCE, and the ID token's RS256 signature, `kid`, issuer, audience, authorized party, subject, expiry, `iat`, and nonce. Returned scopes may not exceed the requested or previously granted set. Authorization codes and tokens must never be logged.
 
 ### Browser storage defaults
 
@@ -174,11 +174,11 @@ The root export includes `AlefIdConfig`, public/confidential config variants, `A
 ## Verification
 
 ```sh
-npm run build:id-js
-npm run typecheck --workspace @alefdotaf/id-js
-npm run test:id-js
-npm run test:id-js:coverage
-npm pack --workspace @alefdotaf/id-js
+npm run build
+npm run typecheck
+npm test
+npm run test:coverage
+npm pack
 ```
 
 `fixtures/js-consumer` and `fixtures/ts-consumer` are clean-install consumer fixtures. Copy either fixture to a directory outside the repository, install the generated tarball with `npm install /absolute/path/to/alef-id-js-0.1.0.tgz`, then run `node index.mjs` for JavaScript or `npm install && npm run build && node dist/index.js` for TypeScript.

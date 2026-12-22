@@ -2,6 +2,13 @@
 
 All notable changes to `@alefdotaf/id-js` are documented here. This project follows Semantic Versioning.
 
+## Unreleased
+
+### Fixed
+
+- Reject ID tokens whose `sub` claim is missing, empty, or not a string.
+- Resolve `@alefdotaf/id-js` during `npm run typecheck` so the example sources typecheck in this repository.
+
 ## 0.1.0 - 2026-11-29
 
 ### Added
